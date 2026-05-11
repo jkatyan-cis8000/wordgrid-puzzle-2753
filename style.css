@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #2d3748;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.stats span {
+    font-size: 1rem;
+    color: #4a5568;
+}
+
+.mistakes span, .groups span {
+    font-weight: bold;
+    color: #e53e3e;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.word-cell {
+    padding: 15px;
+    background: #edf2f7;
+    border: 3px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    word-break: break-word;
+}
+
+.word-cell:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.word-cell.selected {
+    background: #4299e1;
+    border-color: #3182ce;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.word-cell.revealed {
+    cursor: default;
+    animation: reveal 0.3s ease;
+}
+
+.word-cell.revealed.yellow {
+    background: #fefcbf;
+    border-color: #f6e05e;
+    color: #744210;
+}
+
+.word-cell.revealed.green {
+    background: #c6f6d5;
+    border-color: #68d391;
+    color: #22543d;
+}
+
+.word-cell.revealed.blue {
+    background: #bee3f8;
+    border-color: #63b3ed;
+    color: #1a365d;
+}
+
+.word-cell.revealed.purple {
+    background: #d6bcfa;
+    border-color: #b794f4;
+    color: #44337a;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#shuffle-btn {
+    background: #667eea;
+    color: white;
+}
+
+#shuffle-btn:hover:not(:disabled) {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+#submit-btn {
+    background: #48bb78;
+    color: white;
+}
+
+#submit-btn:hover:not(:disabled) {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.message-area {
+    min-height: 50px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.message.success {
+    background: #c6f6d5;
+    color: #22543d;
+    border: 1px solid #68d391;
+}
+
+.message.error {
+    background: #fed7d7;
+    color: #742a2a;
+    border: 1px solid #fc8181;
+}
+
+.message.info {
+    background: #bee3f8;
+    color: #1a365d;
+    border: 1px solid #63b3ed;
+}
+
+.solved-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.solved-category {
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.solved-category.yellow {
+    background: #fefcbf;
+    border-left: 4px solid #f6e05e;
+}
+
+.solved-category.green {
+    background: #c6f6d5;
+    border-left: 4px solid #68d391;
+}
+
+.solved-category.blue {
+    background: #bee3f8;
+    border-left: 4px solid #63b3ed;
+}
+
+.solved-category.purple {
+    background: #d6bcfa;
+    border-left: 4px solid #b794f4;
+}
+
+.category-name {
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.category-words {
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+@keyframes reveal {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .word-cell {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}

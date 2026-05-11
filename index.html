@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordgrid Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Wordgrid Puzzle</h1>
+            <div class="stats">
+                <span class="mistakes">Mistakes: <span id="mistake-count">0</span>/4</span>
+                <span class="groups">Groups: <span id="group-count">0</span>/4</span>
+            </div>
+        </header>
+        
+        <div class="grid" id="word-grid">
+            <!-- Words will be injected here -->
+        </div>
+        
+        <div class="controls">
+            <button id="shuffle-btn" class="btn">Shuffle</button>
+            <button id="submit-btn" class="btn" disabled>Submit</button>
+        </div>
+        
+        <div class="message-area" id="message-area"></div>
+        
+        <div class="solved-categories" id="solved-categories">
+            <!-- Solved categories will appear here -->
+        </div>
+    </div>
+    
+    <script type="module" src="index.ts"></script>
+</body>
+</html>
